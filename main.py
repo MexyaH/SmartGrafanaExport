@@ -74,10 +74,11 @@ def run_export(host, port, protocol, token, user, password, export_ds, output_di
 
             try:
                 data = make_request(f"{base_url}/api/dashboards/uid/{uid}", headers)
+                dashboard = data.get("dashboard", data)
                 filename = f"{sanitize(title)}.json"
                 filepath = os.path.join(folder_dir, filename)
                 with open(filepath, "w", encoding="utf-8") as f:
-                    json.dump(data, f, indent=2, ensure_ascii=False)
+                    json.dump(dashboard, f, indent=2, ensure_ascii=False)
                 log_fn(f"  ✓  {title}  →  {folder}/{filename}\n")
                 success += 1
             except Exception as e:

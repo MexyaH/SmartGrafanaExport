@@ -32,7 +32,7 @@ if %errorlevel% neq 0 (
 :: Build the exe
 echo  Building grafana_export.exe ...
 echo.
-pyinstaller --onefile --windowed --name "grafana_export" --icon=NONE grafana_export.py
+pyinstaller --onefile --windowed --name "grafana_export" --icon=icon.ico main.py
 
 if %errorlevel% neq 0 (
     echo.
