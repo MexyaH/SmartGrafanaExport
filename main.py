@@ -7,6 +7,9 @@ Install:  Run install.bat as Administrator
 Remove:   Run uninstall.bat as Administrator
 """
 
+import utils.http_session
+import utils.transport
+import utils.session
 import json
 import os
 import re
